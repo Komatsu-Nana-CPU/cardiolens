@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN" class="theme-clay">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>CardioLens · 可解释心电节律判读</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar" role="banner">
+    <span class="brand">CardioLens</span>
+    <span class="brand__rule" aria-hidden="true"></span>
+    <span class="topbar__sub">可解释心电节律判读</span>
+
+    <div class="topbar__field">
+      <label for="caseSelect">病例</label>
+      <select id="caseSelect" class="select topbar__select" aria-label="选择病例"></select>
+    </div>
+
+    <div class="topbar__record" aria-label="记录参数">
+      <span id="recordDuration">10.0 s</span>
+      <span class="topbar__dot">·</span>
+      <span>250 Hz</span>
+    </div>
+
+    <div class="topbar__spacer"></div>
+
+    <div class="topbar__timing" id="timing" aria-live="polite">检测 — · 特征 — · 推理 —</div>
+
+    <div class="topbar__actions">
+      <button class="btn" id="exportBtn" type="button" disabled>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 2v7"></path>
+          <path d="M5.2 6.2 8 9l2.8-2.8"></path>
+          <path d="M2.5 10.5v2A1.5 1.5 0 0 0 4 14h8a1.5 1.5 0 0 0 1.5-1.5v-2"></path>
+        </svg>
+        导出报告
+      </button>
+      <button class="btn btn--quiet" id="aboutBtn" type="button">关于</button>
+    </div>
+  </header>
+
+  <main class="workbench workbench--inspect">
+
+    <aside class="col col--left" aria-label="病例列表与记录生成器">
+      <div class="panel-head">
+        <div class="panel-head__title">
+          <b>病例</b>
+          <span class="panel-head__dot">·</span>
+          <span class="panel-head__count" id="caseCount">8</span>
+        </div>
+        <span class="panel-head__meta">模拟</span>
+      </div>
+      <div class="left-list" id="leftList"></div>
+    </aside>
+
+    <section class="col col--main" aria-label="波形与逐搏分析">
+      <div class="scroll main-scroll" id="mainScroll">
+
+        <header class="record-head">
+          <div class="record-head__main">
+            <div class="record-head__eyebrow">
+              <span>演示病例</span>
+              <i>·</i>
+              <span>参数化模拟</span>
+              <i>·</i>
+              <span id="recordSource">预设</span>
+            </div>
+            <h1 class="record-head__title">
+              <span id="recordTitle">—</span>
+              <span class="record-head__id" id="recordId">—</span>
+            </h1>
+            <p class="record-head__note" id="recordNote">—</p>
+          </div>
+          <div class="record-head__stats">
+            <div class="record-stat">
+              <span class="record-stat__k">检出 R 峰</span>
+              <span class="record-stat__v" id="statPeaks">—</span>
+              <span class="record-stat__u">个</span>
+            </div>
+            <div class="record-stat">
+              <span class="record-stat__k">平均心率</span>
+              <span class="record-stat__v" id="statHR">—</span>
+              <span class="record-stat__u">bpm</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="stage" id="stage">
+          <canvas class="wave-canvas" id="waveCanvas" width="840" height="300" role="img" aria-label="心电波形"></canvas>
+          <div class="stage__legend" aria-hidden="true">
+            <span id="legendR"><i class="swatch-tick"></i>R 峰</span>
+            <span><i class="swatch-wide"></i>宽 QRS</span>
+          </div>
+          <div class="stage-empty" id="stageEmpty" hidden></div>
+          <div class="wave-tip" id="waveTip" aria-hidden="true"></div>
+        </div>
+
+        <div class="wave-tools" role="toolbar" aria-label="波形工具">
+          <div class="zoom" role="group" aria-label="显示窗口">
+            <button class="zoom__step" id="zoomOut" type="button" aria-label="缩小时间轴">−</button>
+            <button class="zoom__opt" type="button" data-window="2" aria-pressed="false">2 s</button>
+            <button class="zoom__opt" type="button" data-window="5" aria-pressed="false">5 s</button>
+            <button class="zoom__opt" type="button" data-window="10" aria-pressed="true">10 s</button>
+            <button class="zoom__step" id="zoomIn" type="button" aria-label="放大时间轴">+</button>
+          </div>
+          <span class="tools-sep" aria-hidden="true"></span>
+          <button class="toggle" type="button" data-toggle="r" aria-pressed="true">
+            <i class="toggle__mark" aria-hidden="true"></i>显示 R 峰
+          </button>
+          <button class="toggle" type="button" data-toggle="cal" aria-pressed="false">
+            <i class="toggle__mark" aria-hidden="true"></i>显示 P/QRS/T 标尺
+          </button>
+          <span class="tools-range" id="viewRange">0.0–10.0 s</span>
+          <span class="tools-hint" id="panHint" hidden>拖拽平移</span>
+          <span class="tools-spacer"></span>
+          <button class="btn btn--sm" id="reanalyzeBtn" type="button">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13.2 7.2A5.3 5.3 0 1 1 12 4.2"></path>
+              <path d="M13.2 2.6v4.2H9"></path>
+            </svg>
+            重新分析
+          </button>
+        </div>
+
+        <section class="block" aria-labelledby="beatTitle">
+          <div class="block-head">
+            <h2 class="block-title" id="beatTitle">逐搏表</h2>
+            <div class="block-meta" id="tableMeta">
+              <span>—</span>
+            </div>
+          </div>
+          <div class="table-wrap" id="beatTable"></div>
+          <p class="block-foot" id="beatFoot">悬停行与波形联动；点击行可将该搏置于显示窗口中央。</p>
+        </section>
+
+        <div class="chart-grid">
+          <figure class="card chart-card">
+            <figcaption class="card__head">
+              <span class="chart-card__title">RR 序列</span>
+              <span class="chart-card__meta" id="rrMeta">—</span>
+            </figcaption>
+            <canvas id="rrChart" width="240" height="140" role="img" aria-label="RR 序列折线图"></canvas>
+          </figure>
+          <figure class="card chart-card">
+            <figcaption class="card__head">
+              <span class="chart-card__title">RR 直方图</span>
+              <span class="chart-card__meta" id="histMeta">—</span>
+            </figcaption>
+            <canvas id="histChart" width="240" height="140" role="img" aria-label="RR 直方图"></canvas>
+          </figure>
+          <figure class="card chart-card">
+            <figcaption class="card__head">
+              <span class="chart-card__title">Poincaré 散点</span>
+              <span class="chart-card__meta" id="poincareMeta">—</span>
+            </figcaption>
+            <canvas id="poincareChart" width="240" height="140" role="img" aria-label="RR 间期 Poincaré 散点图"></canvas>
+          </figure>
+        </div>
+
+        <section class="block" aria-labelledby="hrvTitle">
+          <div class="block-head">
+            <h2 class="block-title" id="hrvTitle">HRV 指标</h2>
+            <span class="block-meta">按 10 s 段计算</span>
+          </div>
+          <div class="table-wrap hrv-wrap">
+            <table class="table hrv-table">
+              <thead>
+                <tr>
+                  <th>SDNN</th>
+                  <th>RMSSD</th>
+                  <th>pNN50</th>
+                  <th>三角指数</th>
+                  <th>RR 熵</th>
+                  <th>平均心率</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="hrv-value" id="hrvSdnn">—</td>
+                  <td class="hrv-value" id="hrvRmssd">—</td>
+                  <td class="hrv-value" id="hrvPnn50">—</td>
+                  <td class="hrv-value" id="hrvTri">—</td>
+                  <td class="hrv-value" id="hrvEntropy">—</td>
+                  <td class="hrv-value" id="hrvHr">—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="block-foot">SDNN 与 RMSSD 的绝对值随记录时长变化，不宜直接与 24 小时动态心电图参考值比较。</p>
+        </section>
+
+        <footer class="main-foot">
+          <span>本记录由参数化模拟器生成，非真实患者数据。</span>
+          <span class="mono">CardioLens · 离线运行</span>
+        </footer>
+
+      </div>
+    </section>
+
+    <aside class="col col--right" aria-label="判读检查器">
+      <div class="panel-head">
+        <div class="panel-head__title"><b>检查器</b></div>
+        <span class="inspector-mode" id="inspectorMode">—</span>
+      </div>
+      <div class="scroll insp-scroll" id="inspector"></div>
+    </aside>
+
+  </main>
+</div>
+
+<dialog class="about" id="aboutDialog" aria-labelledby="aboutTitle">
+  <div class="about__head">
+    <div>
+      <div class="about__eyebrow">医学人工智能导论 · 课程项目</div>
+      <h2 class="about__title" id="aboutTitle">关于 CardioLens</h2>
+    </div>
+    <button class="btn btn--sm btn--quiet" id="aboutClose" type="button">关闭</button>
+  </div>
+  <div class="about__body">
+    <p>CardioLens 是一个单页、离线运行的可解释心电节律判读工作台。信号模拟、R 峰检测、特征提取、模型推理与单特征替换敏感度计算全部在浏览器内完成，没有网络请求，记录不出本机。</p>
+    <dl class="about__meta-grid">
+      <dt>版本</dt><dd>1.0.0</dd>
+      <dt>运行方式</dt><dd>原生 HTML / CSS / JavaScript</dd>
+      <dt>数据来源</dt><dd>参数化模拟器（可复现种子）</dd>
+      <dt>类别</dt><dd>NSR / STACHY / SBRADY / PAC / PVC / AF</dd>
+    </dl>
+    <p>分析管线依次为：去基线漂移与 5–15 Hz 带通、Pan-Tompkins 变体 R 峰检测、21 维节律与形态特征、6 类 MLP 概率、以训练集均值为基准的单特征替换敏感度。</p>
+    <ul class="about__list">
+      <li>界面与算法均可离线运行，适合院内网与教学演示环境。</li>
+      <li>规则层只作为可解释对照，不参与临床决策。</li>
+      <li>全部记录由模拟器生成，非真实患者数据，不构成医学建议。</li>
+    </ul>
+    <p class="about__strong">若模型权重未加载，检查器会降级为规则判读，并明确标注。</p>
+  </div>
+  <div class="about__foot">
+    <span class="mono">MIT License · 无网络请求</span>
+    <span class="hint">数据不出浏览器</span>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div style="padding:24px;font-family:Consolas,monospace;font-size:13px;color:#45433c">
+    CardioLens 需要启用 JavaScript 才能运行。请允许本页脚本后刷新。
+  </div>
+</noscript>
+
+<script src="js/core/util.js"></script>
+<script src="js/core/ecg.js"></script>
+<script src="js/core/dsp.js"></script>
+<script src="js/core/features.js"></script>
+<script src="js/core/model.js"></script>
+<script src="model/weights.js"></script>
+<script src="js/core/explain.js"></script>
+<script src="js/ui/dom.js"></script>
+<script src="js/ui/leftList.js"></script>
+<script src="js/ui/waveform.js"></script>
+<script src="js/ui/beatTable.js"></script>
+<script src="js/ui/miniCharts.js"></script>
+<script src="js/ui/inspector.js"></script>
+<script src="js/app.js"></script>
+<script>
+  /* 深链：#case=p-af 直接打开指定演示病例，便于把一条记录作为链接分享。 */
+  (function () {
+    function go() {
+      var name = (location.hash || '').replace(/^#\/?/, '');
+      if (name.indexOf('case=') !== 0) return;
+      var id = name.slice(5);
+      var sel = document.getElementById('caseSelect');
+      if (!sel) return;
+      sel.value = id;
+      if (sel.value === id) sel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 0); });
+    } else { go(); }
+  })();
+</script>
+</body>
+</html>

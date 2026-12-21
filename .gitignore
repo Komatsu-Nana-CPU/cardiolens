@@ -1,0 +1,20 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+
+# 依赖与构建产物（本项目实际为零依赖）
+node_modules/
+dist/
+build/
+
+# Python 训练脚本缓存
+__pycache__/
+*.py[cod]
+
+# 导出的 CardioLens 报告
+cardiolens-*.md
+
+# Ȩ�ر��ݣ�������ʱ�ļ���
+tools/_backup_model/

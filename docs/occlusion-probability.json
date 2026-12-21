@@ -1,0 +1,74 @@
+{
+  "generatedBy": "tools/occlusion-prob.js",
+  "nTest": 480,
+  "nFeatures": 21,
+  "nComparisons": 10080,
+  "modelConfidence": {
+    "predictedProbabilityMedian": 0.9999923273822773,
+    "predictedProbabilityP25": 0.9998356383342788,
+    "predictedProbabilityP75": 0.9999994067126381,
+    "fractionPredictedProbabilityGe099": 92.5,
+    "marginMedian": 0.9999855696176521,
+    "marginP25": 0.9997079651717118
+  },
+  "perRecordMax": {
+    "min": 3.9942368801337835e-7,
+    "p25": 0.004511061317299059,
+    "median": 0.07510985039518858,
+    "mean": 0.32484370322490547,
+    "p75": 0.7170388385421318,
+    "max": 0.9999971722274044,
+    "countGe099": 44,
+    "fractionGe099": 9.17,
+    "countGe0999": 11
+  },
+  "allValues": {
+    "median": 0.000011562185289637483,
+    "mean": 0.027654760321490918,
+    "p25": 4.75884230577428e-7,
+    "p75": 0.0004025517482071084,
+    "p95": 0.11247184314451272,
+    "min": 2.821298750177448e-12,
+    "max": 0.9999971722274044,
+    "fractionGe099": 0.45,
+    "countGe0001": 3321
+  },
+  "perClassMax": [
+    {
+      "cls": "NSR",
+      "n": 80,
+      "meanMax": 0.1645,
+      "countGe099": 1
+    },
+    {
+      "cls": "STACHY",
+      "n": 80,
+      "meanMax": 0.2212,
+      "countGe099": 3
+    },
+    {
+      "cls": "SBRADY",
+      "n": 80,
+      "meanMax": 0.6015,
+      "countGe099": 18
+    },
+    {
+      "cls": "PAC",
+      "n": 80,
+      "meanMax": 0.1685,
+      "countGe099": 0
+    },
+    {
+      "cls": "PVC",
+      "n": 80,
+      "meanMax": 0.2329,
+      "countGe099": 2
+    },
+    {
+      "cls": "AF",
+      "n": 80,
+      "meanMax": 0.5604,
+      "countGe099": 20
+    }
+  ]
+}

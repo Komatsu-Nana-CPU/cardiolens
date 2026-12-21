@@ -1,0 +1,685 @@
+{
+ "trainedAt": "2026-12-18T03:41:51+08:00",
+ "sklearnVersion": "1.9.0",
+ "numpyVersion": "2.4.6",
+ "seed": 20261214,
+ "n": {
+  "train": 2160,
+  "test": 480,
+  "calib": 240
+ },
+ "classes": [
+  "NSR",
+  "STACHY",
+  "SBRADY",
+  "PAC",
+  "PVC",
+  "AF"
+ ],
+ "features": [
+  "hr_bpm",
+  "rr_cv",
+  "rmssd",
+  "pnn50",
+  "rr_range",
+  "rmssd_sdnn",
+  "rr_entropy",
+  "hrv_tri",
+  "prec_ratio",
+  "pause_ratio",
+  "rr_ac1",
+  "qrs_width",
+  "qrs_width_max",
+  "qrs_width_cv",
+  "beat_corr",
+  "p_present",
+  "pr_jitter",
+  "p_amp",
+  "t_amp",
+  "qrs_amp",
+  "wide_ratio"
+ ],
+ "model": {
+  "type": "MLPClassifier",
+  "hiddenLayerSizes": [
+   32,
+   16
+  ],
+  "activation": "relu",
+  "solver": "adam",
+  "alpha": 0.001,
+  "learningRateInit": 0.001,
+  "maxIter": 1200,
+  "nIter": 260,
+  "finalLoss": 0.004372,
+  "scaler": "StandardScaler（只用 train 拟合）",
+  "parameterCount": 1334,
+  "blasThreads": 1
+ },
+ "cv": {
+  "folds": 5,
+  "shuffle": true,
+  "seed": 20261214,
+  "accuracy": {
+   "mean": 0.986574,
+   "std": 0.004453
+  },
+  "macroF1": {
+   "mean": 0.986578,
+   "std": 0.004442
+  },
+  "perFold": [
+   {
+    "accuracy": 0.986111,
+    "macroF1": 0.98612
+   },
+   {
+    "accuracy": 0.983796,
+    "macroF1": 0.983824
+   },
+   {
+    "accuracy": 0.993056,
+    "macroF1": 0.993039
+   },
+   {
+    "accuracy": 0.988426,
+    "macroF1": 0.988425
+   },
+   {
+    "accuracy": 0.981481,
+    "macroF1": 0.981481
+   }
+  ]
+ },
+ "test": {
+  "accuracy": 0.975,
+  "macroF1": 0.975088,
+  "perClass": {
+   "NSR": {
+    "precision": 0.939759,
+    "recall": 0.975,
+    "f1": 0.957055,
+    "support": 80
+   },
+   "STACHY": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 80
+   },
+   "SBRADY": {
+    "precision": 0.987342,
+    "recall": 0.975,
+    "f1": 0.981132,
+    "support": 80
+   },
+   "PAC": {
+    "precision": 0.9625,
+    "recall": 0.9625,
+    "f1": 0.9625,
+    "support": 80
+   },
+   "PVC": {
+    "precision": 1.0,
+    "recall": 0.975,
+    "f1": 0.987342,
+    "support": 80
+   },
+   "AF": {
+    "precision": 0.9625,
+    "recall": 0.9625,
+    "f1": 0.9625,
+    "support": 80
+   }
+  },
+  "confusion": [
+   [
+    78,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    80,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    78,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    77,
+    0,
+    2
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    78,
+    0
+   ],
+   [
+    2,
+    0,
+    0,
+    1,
+    0,
+    77
+   ]
+  ],
+  "n": 480,
+  "nIter": 260,
+  "finalLoss": 0.004372
+ },
+ "rules": {
+  "accuracy": 0.702083,
+  "macroF1": 0.694245,
+  "perClass": {
+   "NSR": {
+    "precision": 0.653333,
+    "recall": 0.6125,
+    "f1": 0.632258,
+    "support": 80
+   },
+   "STACHY": {
+    "precision": 1.0,
+    "recall": 0.7,
+    "f1": 0.823529,
+    "support": 80
+   },
+   "SBRADY": {
+    "precision": 0.833333,
+    "recall": 0.75,
+    "f1": 0.789474,
+    "support": 80
+   },
+   "PAC": {
+    "precision": 0.659091,
+    "recall": 0.3625,
+    "f1": 0.467742,
+    "support": 80
+   },
+   "PVC": {
+    "precision": 0.601852,
+    "recall": 0.8125,
+    "f1": 0.691489,
+    "support": 80
+   },
+   "AF": {
+    "precision": 0.624,
+    "recall": 0.975,
+    "f1": 0.760976,
+    "support": 80
+   }
+  },
+  "confusion": [
+   [
+    49,
+    0,
+    6,
+    13,
+    0,
+    12
+   ],
+   [
+    0,
+    56,
+    0,
+    0,
+    21,
+    3
+   ],
+   [
+    0,
+    0,
+    60,
+    0,
+    12,
+    8
+   ],
+   [
+    25,
+    0,
+    5,
+    29,
+    9,
+    12
+   ],
+   [
+    1,
+    0,
+    1,
+    1,
+    65,
+    12
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    78
+   ]
+  ],
+  "n": 480
+ },
+ "ensemble": {
+  "accuracy": 0.977083,
+  "macroF1": 0.977121,
+  "perClass": {
+   "NSR": {
+    "precision": 0.95122,
+    "recall": 0.975,
+    "f1": 0.962963,
+    "support": 80
+   },
+   "STACHY": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 80
+   },
+   "SBRADY": {
+    "precision": 0.975309,
+    "recall": 0.9875,
+    "f1": 0.981366,
+    "support": 80
+   },
+   "PAC": {
+    "precision": 0.974684,
+    "recall": 0.9625,
+    "f1": 0.968553,
+    "support": 80
+   },
+   "PVC": {
+    "precision": 1.0,
+    "recall": 0.975,
+    "f1": 0.987342,
+    "support": 80
+   },
+   "AF": {
+    "precision": 0.9625,
+    "recall": 0.9625,
+    "f1": 0.9625,
+    "support": 80
+   }
+  },
+  "confusion": [
+   [
+    78,
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    80,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    79,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    77,
+    0,
+    2
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    78,
+    0
+   ],
+   [
+    2,
+    0,
+    0,
+    1,
+    0,
+    77
+   ]
+  ],
+  "n": 480,
+  "margin": 0.15,
+  "modelShare": 0.991667,
+  "nModel": 476,
+  "nRules": 4,
+  "accuracyGainVsModel": 0.002083,
+  "macroF1GainVsModel": 0.002033,
+  "modelRuleAgreement": 0.70625,
+  "marginStats": {
+   "min": 0.017693,
+   "p05": 0.933949,
+   "median": 0.999986,
+   "max": 1.0,
+   "nBelow": 4
+  },
+  "marginSweep": [
+   {
+    "margin": 0.15,
+    "modelShare": 0.991667,
+    "accuracy": 0.977083,
+    "macroF1": 0.977121
+   },
+   {
+    "margin": 0.3,
+    "modelShare": 0.9875,
+    "accuracy": 0.977083,
+    "macroF1": 0.977108
+   },
+   {
+    "margin": 0.5,
+    "modelShare": 0.983333,
+    "accuracy": 0.979167,
+    "macroF1": 0.979202
+   },
+   {
+    "margin": 0.7,
+    "modelShare": 0.98125,
+    "accuracy": 0.977083,
+    "macroF1": 0.977118
+   },
+   {
+    "margin": 0.9,
+    "modelShare": 0.95625,
+    "accuracy": 0.964583,
+    "macroF1": 0.964713
+   }
+  ],
+  "fallbackCases": [
+   {
+    "true": "NSR",
+    "model": "PAC",
+    "rules": "SBRADY",
+    "ensemble": "SBRADY",
+    "margin": 0.02231
+   },
+   {
+    "true": "SBRADY",
+    "model": "AF",
+    "rules": "AF",
+    "ensemble": "AF",
+    "margin": 0.017693
+   },
+   {
+    "true": "SBRADY",
+    "model": "NSR",
+    "rules": "SBRADY",
+    "ensemble": "SBRADY",
+    "margin": 0.066912
+   },
+   {
+    "true": "PVC",
+    "model": "PAC",
+    "rules": "PAC",
+    "ensemble": "PAC",
+    "margin": 0.107931
+   }
+  ]
+ },
+ "dataset": {
+  "source": "js/core/ecg.js 参数化心电模拟器（非真实患者记录）",
+  "total": 2880,
+  "dropped": 0,
+  "dropRate": 0,
+  "sha256": "a2fc57df04f8b42d8b48486e388db0e8a1cf7e28516a63bba04ee327343d1ff3",
+  "detection": {
+   "tp": 37057,
+   "fp": 539,
+   "fn": 141,
+   "sensitivity": 0.996209,
+   "ppv": 0.985663,
+   "f1": 0.990908,
+   "meanErrMs": 5.123,
+   "maxErrMs": 56,
+   "nRecords": 2880,
+   "nTrueBeats": 37198,
+   "tolSec": 0.1,
+   "errors": {
+    "fnEnd": 137,
+    "fnStart": 0,
+    "fnInterior": 4,
+    "fpLeadIn": 390,
+    "fpTail": 0,
+    "fpInterior": 149
+   },
+   "interior": {
+    "note": "剔除记录首尾各 200 ms 内的真值与检出（边界 QRS 被截断）",
+    "tp": 36396,
+    "fp": 462,
+    "fn": 4,
+    "sensitivity": 0.99989,
+    "ppv": 0.987465,
+    "f1": 0.993639
+   },
+   "byClass": {
+    "NSR": {
+     "nRecords": 480,
+     "tp": 5425,
+     "fp": 0,
+     "fn": 14,
+     "sensitivity": 0.997426,
+     "ppv": 1,
+     "f1": 0.998711,
+     "meanErrMs": 5.037,
+     "recordsWithFP": 0,
+     "fnEnd": 14,
+     "fnStart": 0,
+     "fnInterior": 0,
+     "fpLeadIn": 0,
+     "fpTail": 0,
+     "fpInterior": 0,
+     "interiorSensitivity": 1,
+     "interiorPpv": 1
+    },
+    "STACHY": {
+     "nRecords": 480,
+     "tp": 10193,
+     "fp": 0,
+     "fn": 48,
+     "sensitivity": 0.995313,
+     "ppv": 1,
+     "f1": 0.997651,
+     "meanErrMs": 5.028,
+     "recordsWithFP": 0,
+     "fnEnd": 45,
+     "fnStart": 0,
+     "fnInterior": 3,
+     "fpLeadIn": 0,
+     "fpTail": 0,
+     "fpInterior": 0,
+     "interiorSensitivity": 0.999701,
+     "interiorPpv": 1
+    },
+    "SBRADY": {
+     "nRecords": 480,
+     "tp": 3156,
+     "fp": 539,
+     "fn": 12,
+     "sensitivity": 0.996212,
+     "ppv": 0.854127,
+     "f1": 0.919714,
+     "meanErrMs": 5.295,
+     "recordsWithFP": 107,
+     "fnEnd": 12,
+     "fnStart": 0,
+     "fnInterior": 0,
+     "fpLeadIn": 390,
+     "fpTail": 0,
+     "fpInterior": 149,
+     "interiorSensitivity": 1,
+     "interiorPpv": 0.869381
+    },
+    "PAC": {
+     "nRecords": 480,
+     "tp": 5516,
+     "fp": 0,
+     "fn": 26,
+     "sensitivity": 0.995309,
+     "ppv": 1,
+     "f1": 0.997649,
+     "meanErrMs": 5.033,
+     "recordsWithFP": 0,
+     "fnEnd": 26,
+     "fnStart": 0,
+     "fnInterior": 0,
+     "fpLeadIn": 0,
+     "fpTail": 0,
+     "fpInterior": 0,
+     "interiorSensitivity": 1,
+     "interiorPpv": 1
+    },
+    "PVC": {
+     "nRecords": 480,
+     "tp": 5444,
+     "fp": 0,
+     "fn": 12,
+     "sensitivity": 0.997801,
+     "ppv": 1,
+     "f1": 0.998899,
+     "meanErrMs": 5.35,
+     "recordsWithFP": 0,
+     "fnEnd": 12,
+     "fnStart": 0,
+     "fnInterior": 0,
+     "fpLeadIn": 0,
+     "fpTail": 0,
+     "fpInterior": 0,
+     "interiorSensitivity": 1,
+     "interiorPpv": 1
+    },
+    "AF": {
+     "nRecords": 480,
+     "tp": 7323,
+     "fp": 0,
+     "fn": 29,
+     "sensitivity": 0.996055,
+     "ppv": 1,
+     "f1": 0.998024,
+     "meanErrMs": 5.145,
+     "recordsWithFP": 0,
+     "fnEnd": 28,
+     "fnStart": 0,
+     "fnInterior": 1,
+     "fpLeadIn": 0,
+     "fpTail": 0,
+     "fpInterior": 0,
+     "interiorSensitivity": 0.999861,
+     "interiorPpv": 1
+    }
+   }
+  },
+  "qrs": {
+   "maeMs": 5.617,
+   "biasMs": 3.651,
+   "n": 35242,
+   "byType": {
+    "A": {
+     "n": 775,
+     "truthMs": 84,
+     "estMeanMs": 99.226,
+     "estSdMs": 29.328,
+     "estMedMs": 84,
+     "maeMs": 18.034,
+     "biasMs": 15.226,
+     "p95AbsErrMs": 76
+    },
+    "F": {
+     "n": 6954,
+     "truthMs": 82,
+     "estMeanMs": 87.739,
+     "estSdMs": 14.62,
+     "estMedMs": 84,
+     "maeMs": 7.376,
+     "biasMs": 5.739,
+     "p95AbsErrMs": 34
+    },
+    "N": {
+     "n": 26736,
+     "truthMs": 82,
+     "estMeanMs": 84.923,
+     "estSdMs": 10.41,
+     "estMedMs": 84,
+     "maeMs": 4.866,
+     "biasMs": 2.923,
+     "p95AbsErrMs": 10
+    },
+    "V": {
+     "n": 777,
+     "truthMs": 148,
+     "estMeanMs": 146.466,
+     "estSdMs": 4.383,
+     "estMedMs": 148,
+     "maeMs": 3.346,
+     "biasMs": -1.534,
+     "p95AbsErrMs": 8
+    }
+   }
+  },
+  "labelDist": {
+   "all": {
+    "NSR": 480,
+    "STACHY": 480,
+    "SBRADY": 480,
+    "PAC": 480,
+    "PVC": 480,
+    "AF": 480
+   },
+   "calib": {
+    "NSR": 40,
+    "STACHY": 40,
+    "SBRADY": 40,
+    "PAC": 40,
+    "PVC": 40,
+    "AF": 40
+   },
+   "train": {
+    "NSR": 360,
+    "STACHY": 360,
+    "SBRADY": 360,
+    "PAC": 360,
+    "PVC": 360,
+    "AF": 360
+   },
+   "test": {
+    "NSR": 80,
+    "STACHY": 80,
+    "SBRADY": 80,
+    "PAC": 80,
+    "PVC": 80,
+    "AF": 80
+   }
+  }
+ }
+}
