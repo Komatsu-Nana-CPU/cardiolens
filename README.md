@@ -1,5 +1,9 @@
 # CardioLens
 
+> **在线体验：** [https://komatsu-nana-cpu.github.io/cardiolens/](https://komatsu-nana-cpu.github.io/cardiolens/)
+>
+> 无需下载、安装依赖或配置环境，直接通过浏览器即可使用。
+
 CardioLens 是一个完全离线运行的可解释心电节律判读工作台：单页应用，零第三方依赖，信号模拟、R 峰检测、特征提取、模型推理与单特征替换敏感度计算全部在浏览器内完成。适合院内网、隔离机房与课堂演示环境，记录不出本机。
 
 界面截图见 `docs/screenshots/`，均在工作台 1440 × 1000 视口、2 倍设备像素比下截取。
